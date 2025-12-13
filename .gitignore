@@ -132,6 +132,3 @@ cython_debug/
 .ruff_cache/
 
 .pypirc
-
-data/raw/
-data/processed/
