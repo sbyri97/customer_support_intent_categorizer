@@ -25,7 +25,7 @@ def basic_cleaning(df: pd.DataFrame) -> pd.DataFrame:
 
     df = df.drop_duplicates(subset=[TEXT_COLUMN])
 
-    print("Preprocessing text and generating text_clean column...")
+    print("Preprocessing text and generating text_clean column")
     df["text_clean"] = df[TEXT_COLUMN].astype(str).apply(preprocess_text)
 
     return df

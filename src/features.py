@@ -18,10 +18,10 @@ def load_processed_data(path: str | None = None) -> pd.DataFrame:
 def build_tfidf_vectorizer(
     df: pd.DataFrame, max_features: int = 20000
 ) -> Tuple[TfidfVectorizer, "scipy.sparse.csr_matrix"]:
-    print("Preprocessing text...")
+    print("Preprocessing text")
     df["text_clean"] = df[TEXT_COLUMN].astype(str).apply(preprocess_text)
 
-    print("Fitting TF-IDF...")
+    print("Fitting TF-IDF")
     vectorizer = TfidfVectorizer(
         max_features=max_features,
         ngram_range=(1, 2),

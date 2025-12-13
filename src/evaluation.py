@@ -18,12 +18,12 @@ TFIDF_KM_PATH = MODELS_DIR / "tfidf_vectorizer_kmeans.joblib"
 
 
 def evaluate_supervised(df):
-    print("\n=== SUPERVISED LABEL DISTRIBUTION ===")
+    print("\nSUPERVISED LABEL DISTRIBUTION")
     print(df[LABEL_COLUMN].value_counts().head(20))
 
 
 def evaluate_clusters(df, vectorizer, svd, km):
-    print("\n=== EVALUATING KMEANS CLUSTERS ===")
+    print("\nEVALUATING KMEANS CLUSTERS")
 
     X = vectorizer.transform(df["text_clean"])
     X_reduced = svd.transform(X)
@@ -31,10 +31,10 @@ def evaluate_clusters(df, vectorizer, svd, km):
     sil_score = silhouette_score(X_reduced, km.labels_)
     print(f"\nSilhouette Score: {sil_score:.4f}  (Higher is better, max = 1.0)")
 
-    print("\n=== CLUSTER SIZES ===")
+    print("\nCLUSTER SIZES")
     print(df["cluster"].value_counts().sort_index())
 
-    print("\n=== TOP TERMS PER CLUSTER ===")
+    print("\nTOP TERMS PER CLUSTER")
     terms = vectorizer.get_feature_names_out()
     centroids = km.cluster_centers_
 
@@ -46,24 +46,24 @@ def evaluate_clusters(df, vectorizer, svd, km):
 
 
 def supervised_vs_clusters(df, le):
-    print("\n=== SUPERVISED vs. UNSUPERVISED ALIGNMENT ===")
+    print("\nSUPERVISED vs. UNSUPERVISED ALIGNMENT")
     cross = pd.crosstab(df[LABEL_COLUMN], df["cluster"])
     print(cross)
 
 
 def show_cluster_examples(df, num_examples=3):
-    print("\n=== SAMPLE COMPLAINTS FROM EACH CLUSTER ===")
+    print("\nSAMPLE COMPLAINTS FROM EACH CLUSTER")
 
     for cluster_id in sorted(df["cluster"].unique()):
         print(f"\n--- Cluster {cluster_id} ---")
         examples = df[df["cluster"] == cluster_id]["text_clean"].head(num_examples)
         for e in examples:
-            print(f"- {e[:200]}...")
+            print(f"- {e[:200]}")
 
 
 if __name__ == "__main__":
 
-    print("Loading cleaned dataset...")
+    print("Loading cleaned dataset")
     df = pd.read_csv(PROCESSED_DATA_PATH)
 
     clf = load(CLASSIFIER_PATH)
@@ -75,7 +75,7 @@ if __name__ == "__main__":
     tfidf_km = load(TFIDF_KM_PATH)
 
     if "cluster" not in df.columns:
-        print("Assigning clusters...")
+        print("Assigning clusters")
         X = tfidf_km.transform(df["text_clean"])
         X_reduced = svd.transform(X)
         df["cluster"] = km.predict(X_reduced)
